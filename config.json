@@ -1,0 +1,14 @@
+{
+  "channel_name": "USA Daily Pulse",
+  "default_niche": "finance",
+  "default_format": "shorts",
+  "voice": "en-US-AndrewNeural",
+  "usa_timezone": "America/New_York",
+  "usa_publish_times_local": ["11:00", "17:00", "20:00"],
+  "daily_target": 1,
+  "youtube_category_id": "27",
+  "privacy_status": "private",
+  "auto_upload": false,
+  "made_for_kids": false,
+  "default_hashtags": ["#Shorts", "#USA", "#Facts", "#MoneyTips", "#DailyShorts"]
+}
