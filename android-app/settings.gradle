@@ -1,0 +1,2 @@
+rootProject.name = "UsaYtAutoStudio"
+include ':app'
