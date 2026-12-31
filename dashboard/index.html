@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>USA YT Auto Studio — Phone Control Panel</title>
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #070d18;
+      --card: #10192e;
+      --border: #243456;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --cyan: #22d3ee;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(239,68,68,.16), transparent 40%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px 14px 40px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    header {
+      background: linear-gradient(135deg, #b91c1c, #0f2547);
+      border-radius: 16px;
+      padding: 18px 16px;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    header h1 { font-size: 20px; font-weight: 800; }
+    header p { font-size: 12.5px; color: #fde68a; margin-top: 3px; }
+    .pill {
+      display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700;
+      background: rgba(0,0,0,.3); padding: 3px 10px; border-radius: 99px; color: #86efac;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h2 { font-size: 15px; font-weight: 800; color: var(--cyan); }
+    label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    input, select, textarea {
+      width: 100%; background: #0a1222; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 14px; font-family: inherit;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button {
+      border: none; border-radius: 12px; padding: 12px 14px;
+      font-size: 14px; font-weight: 800; cursor: pointer; color: #fff;
+    }
+    .btn-main { background: linear-gradient(90deg, #dc2626, #ea580c); }
+    .btn-sub { background: #1e3a8a; font-size: 13px; padding: 10px 12px; }
+    .btn-green { background: #15803d; font-size: 12.5px; padding: 8px 12px; }
+    .slot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 11px; border-radius: 10px; background: #0a1222; border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .slot strong { color: #fde68a; }
+    .item {
+      padding: 11px; border-radius: 10px; background: #0a1222; border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .item-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .tag { font-size: 10.5px; padding: 2px 8px; border-radius: 99px; background: #1e3a8a; font-weight: 700; }
+    pre {
+      white-space: pre-wrap; font-size: 12.5px; background: #060b16;
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px; color: #e2e8f0;
+    }
+    .status { font-size: 12.5px; color: #86efac; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🇺🇸 USA YT Auto Studio</h1>
+      <p>1-Tap Script • Voiceover • Shorts/Long Editor • USA Peak Scheduler</p>
+      <span id="modeBadge" class="pill">● Standalone Phone Mode (Offline Ready)</span>
+    </header>
+
+    <section class="card">
+      <h2>1. One-Tap Video Generator</h2>
+      <div>
+        <label for="topic">Topic (Leave empty for Auto High-RPM USA Topic)</label>
+        <input id="topic" placeholder="e.g. 3 Silent Credit Card Traps in the USA" />
+      </div>
+      <div class="row">
+        <div>
+          <label for="niche">USA Niche</label>
+          <select id="niche">
+            <option value="finance">Personal Finance (High RPM)</option>
+            <option value="tech_ai">Tech &amp; AI Tools</option>
+            <option value="psychology">Psychology &amp; Mindset</option>
+            <option value="history">USA History Mysteries</option>
+            <option value="facts">Amazing USA Facts</option>
+          </select>
+        </div>
+        <div>
+          <label for="format">Format</label>
+          <select id="format">
+            <option value="shorts">Shorts (9:16 · 1080×1920)</option>
+            <option value="long">Long-Form (16:9 · 1920×1080)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-main" id="runBtn">🚀 Generate Today's Video Pack</button>
+      <div id="statusMsg" class="status"></div>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <h2>2. Latest Script &amp; SEO Pack</h2>
+      <pre id="scriptOut"></pre>
+      <div class="row">
+        <button class="btn-green" id="copyScriptBtn">📋 Copy Script &amp; SEO</button>
+        <button class="btn-sub" id="dlSrtBtn">⬇ Download .SRT</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Best USA Publish Times (EST → IST)</h2>
+      <div id="slotsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Daily Queue &amp; History</h2>
+      <div id="queueList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. Optional PC / Server Sync</h2>
+      <label for="serverUrl">Python Dashboard URL (only when running mobile_dashboard.py)</label>
+      <input id="serverUrl" placeholder="http://192.168.1.50:8787" />
+      <button class="btn-sub" id="saveServerBtn">Connect Server</button>
+    </section>
+  </div>
+
+  <script>
+    const TOPIC_BANK = {
+      finance: [
+        "Why 70% of Americans Stay Broke Even on a Good Salary",
+        "The 50-30-20 Money Rule Explained in 45 Seconds",
+        "3 Silent Credit Card Traps Banks Hope You Never Notice",
+        "How Compound Interest Turns $5 a Day Into Real Wealth",
+        "5 Boring Habits That Quietly Build a $100K Net Worth"
+      ],
+      tech_ai: [
+        "3 Free AI Tools Replacing $100/Month Software in 2026",
+        "Why Everyone Is Switching to AI Agents Right Now",
+        "5 Hidden Smartphone Settings Draining Your Battery Daily",
+        "How One Prompt Can Automate an Entire Workday"
+      ],
+      psychology: [
+        "The 3-Second Trick That Makes People Instantly Respect You",
+        "Why Your Brain Procrastinates on Things You Care About",
+        "5 Subtle Signs Someone Is Quietly Manipulating You"
+      ],
+      history: [
+        "The Forgotten $7.2 Million Deal That Built Modern America",
+        "The Secret Tunnel System Hidden Beneath New York City",
+        "Why Ancient Roman Concrete Outlasts Modern Highways"
+      ],
+      facts: [
+        "5 Shocking Everyday Facts About the USA Most People Miss",
+        "Why Airplane Windows Are Round (And What Happened Before)",
+        "The Real Reason Grocery Stores Put Milk in the Back"
+      ]
+    };
+
+    const Q_KEY = "yt_usa_studio_queue_v1";
+    const SRV_KEY = "yt_usa_studio_server_v1";
+    let lastPack = null;
+
+    const loadQueue = () => {
+      try { return JSON.parse(localStorage.getItem(Q_KEY) || "[]"); } catch { return []; }
+    };
+    const saveQueue = (q) => localStorage.setItem(Q_KEY, JSON.stringify(q.slice(0, 30)));
+
+    function renderSlots() {
+      const box = document.getElementById("slotsList");
+      const slots = [
+        { est: "11:00 AM EST (Morning Scroll)", ist: "09:30 PM IST" },
+        { est: "05:00 PM EST (After-Work Peak)", ist: "03:30 AM IST (Next Day)" },
+        { est: "08:00 PM EST (Prime Night Peak)", ist: "06:30 AM IST (Next Day)" }
+      ];
+      box.innerHTML = slots.map(s => `<div class="slot"><span>🇺🇸 ${s.est}</span><strong>🇮🇳 ${s.ist}</strong></div>`).join("");
+    }
+
+    function renderQueue() {
+      const box = document.getElementById("queueList");
+      const q = loadQueue();
+      if (!q.length) {
+        box.innerHTML = `<div class="slot" style="color:#94a3b8;">No videos generated yet. Tap Generate above!</div>`;
+        return;
+      }
+      box.innerHTML = q.map(it => `
+        <div class="item">
+          <div class="item-head">
+            <strong style="font-size:13.5px;">${it.title}</strong>
+            <span class="tag">${it.niche} · ${it.format}</span>
+          </div>
+          <div style="font-size:11.5px;color:#94a3b8;">${it.createdAt} • ${it.mode}</div>
+        </div>
+      `).join("");
+    }
+
+    function buildLocalPack(topic, niche, format) {
+      const used = new Set(loadQueue().map(x => x.topic.toLowerCase()));
+      const pool = TOPIC_BANK[niche] || TOPIC_BANK.finance;
+      const chosen = topic.trim() || pool.find(t => !used.has(t.toLowerCase())) || pool[0];
+      const title = format === "shorts" && chosen.length < 88 ? `${chosen} #Shorts` : chosen;
+      const scenes = [
+        { dur: 5, text: `Stop scrolling — ${chosen}. Here is what almost nobody tells you.` },
+        { dur: 9, text: `Most people miss this simple rule that saves hours or thousands of dollars every year.` },
+        { dur: 9, text: `Step 1: Break ${chosen} into one tiny repeatable daily system.` },
+        { dur: 9, text: `Step 2: Automate what repeats and remove the friction that makes you quit.` },
+        { dur: 6, text: `Subscribe for daily USA breakdowns — and drop your honest take in the comments!` }
+      ];
+      const tags = `#Shorts #USA #${niche.replace("_","")} #DailyFacts`;
+      const text = `TITLE:\n${title}\n\nSCRIPT:\n${scenes.map((s,i)=>`[${i+1}] (${s.dur}s) ${s.text}`).join("\n")}\n\nHASHTAGS:\n${tags}\n\nBEST USA TIME:\n11:00 AM EST (09:30 PM IST)`;
+      return { topic: chosen, title, niche, format, scenes, text };
+    }
+
+    function makeSrt(scenes) {
+      let t = 0;
+      const fmt = (sec) => {
+        const h = String(Math.floor(sec/3600)).padStart(2,"0");
+        const m = String(Math.floor((sec%3600)/60)).padStart(2,"0");
+        const s = String(Math.floor(sec%60)).padStart(2,"0");
+        return `${h}:${m}:${s},000`;
+      };
+      return scenes.map((sc, i) => {
+        const st = fmt(t), en = fmt(t + sc.dur); t += sc.dur;
+        return `${i+1}\n${st} --> ${en}\n${sc.text}\n`;
+      }).join("\n");
+    }
+
+    document.getElementById("runBtn").addEventListener("click", async () => {
+      const topic = document.getElementById("topic").value;
+      const niche = document.getElementById("niche").value;
+      const format = document.getElementById("format").value;
+      const status = document.getElementById("statusMsg");
+      const srv = (localStorage.getItem(SRV_KEY) || "").replace(/\/+$/, "");
+
+      if (srv) {
+        status.textContent = "Calling Python automation server...";
+        try {
+          const r = await fetch(`${srv}/api/generate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ topic, niche, format })
+          });
+          if (r.ok) {
+            const j = await r.json();
+            const res = j.result;
+            lastPack = buildLocalPack(res.topic, niche, format);
+            lastPack.text = `TITLE:\n${res.title}\n\nRENDER: ${res.render_status}\nVOICE: ${res.voice_engine}\nUSA SLOT: ${res.schedule.usa_local}\nIST TIME: ${res.schedule.ist_local}\nOUTPUT: ${res.output_dir}`;
+            document.getElementById("scriptOut").textContent = lastPack.text;
+            document.getElementById("resultCard").hidden = false;
+            const q = loadQueue(); q.unshift({ topic: res.topic, title: res.title, niche, format, createdAt: new Date().toLocaleString(), mode: "Server MP4" }); saveQueue(q); renderQueue();
+            status.textContent = "✅ Full pipeline completed on server!";
+            return;
+          }
+        } catch {}
+      }
+
+      lastPack = buildLocalPack(topic, niche, format);
+      document.getElementById("scriptOut").textContent = lastPack.text;
+      document.getElementById("resultCard").hidden = false;
+      const q = loadQueue(); q.unshift({ topic: lastPack.topic, title: lastPack.title, niche, format, createdAt: new Date().toLocaleString(), mode: "Phone Pack" }); saveQueue(q); renderQueue();
+      status.textContent = "✅ Script, SEO & .SRT pack ready!";
+    });
+
+    document.getElementById("copyScriptBtn").addEventListener("click", async () => {
+      if (!lastPack) return;
+      await navigator.clipboard.writeText(lastPack.text);
+      document.getElementById("statusMsg").textContent = "📋 Copied to clipboard!";
+    });
+
+    document.getElementById("dlSrtBtn").addEventListener("click", () => {
+      if (!lastPack) return;
+      const blob = new Blob([makeSrt(lastPack.scenes)], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "usa-video-captions.srt";
+      a.click();
+    });
+
+    document.getElementById("saveServerBtn").addEventListener("click", () => {
+      const val = document.getElementById("serverUrl").value.trim();
+      localStorage.setItem(SRV_KEY, val);
+      document.getElementById("modeBadge").textContent = val ? `● Server Linked: ${val}` : "● Standalone Phone Mode (Offline Ready)";
+      document.getElementById("statusMsg").textContent = val ? "Server URL saved!" : "Switched to Standalone Phone Mode.";
+    });
+
+    const savedSrv = localStorage.getItem(SRV_KEY) || "";
+    document.getElementById("serverUrl").value = savedSrv;
+    if (savedSrv) document.getElementById("modeBadge").textContent = `● Server Linked: ${savedSrv}`;
+    renderSlots();
+    renderQueue();
+  </script>
+</body>
+</html>
