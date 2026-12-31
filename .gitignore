@@ -1,0 +1,13 @@
+# Secrets & OAuth tokens — NEVER commit these!
+.env
+credentials/
+*.pem
+client_secrets.json
+token.json
+
+# Generated media & runtime state
+output/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/history.json
